@@ -1,0 +1,42 @@
+# ---- Datasets (large binary, regenerate locally) ----
+data/raw/**/*.jpg
+data/raw/**/*.jpeg
+data/raw/**/*.png
+data/labels/
+data/images/
+data/*.cache
+*.cache
+
+# ---- Model weights & training artifacts ----
+runs/**/weights/*.pt
+*.pt
+*.onnx
+*.engine
+*.torchscript
+
+# Keep the example/placeholder artifacts that document expected outputs
+!assets/**
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+.pytest_cache/
+pytest-cache-files-*/
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# ---- Misc ----
+*.log
+!assets/logs/*.log

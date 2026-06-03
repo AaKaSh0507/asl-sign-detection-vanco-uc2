@@ -1,0 +1,15 @@
+PLACEHOLDER — paste your real training console log here after running scripts/train.py.
+
+Expected shape of a real Ultralytics run (numbers below are ILLUSTRATIVE ONLY, not
+results from this repo — do not cite them):
+
+    Ultralytics 8.x  Python-3.11 torch-2.x  CUDA:0 (NVIDIA ...)
+    engine/trainer: task=detect, mode=train, model=yolov8n.pt, data=data.yaml, epochs=100 ...
+    Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances  Size
+      1/100    1.2G      1.81       3.40       1.25        12      640
+      ...
+    100/100    1.2G      0.62       0.71       0.85        12      640
+    Validating runs/detect/train/weights/best.pt...
+                   Class     Images  Instances   Box(P     R   mAP50  mAP50-95)
+                     all        ...        ...     ...    ...    ...     ...
+    Results saved to runs/detect/train

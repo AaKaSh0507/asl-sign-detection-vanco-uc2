@@ -1,0 +1,18 @@
+# Core deep-learning / detection stack
+ultralytics>=8.2.0      # YOLOv8 / YOLO11 training, val, predict, export
+torch>=2.1.0            # installed automatically as an ultralytics dependency
+torchvision>=0.16.0
+
+# Vision / IO
+opencv-python>=4.8.0    # webcam capture + live demo drawing
+numpy>=1.24.0
+Pillow>=10.0.0
+PyYAML>=6.0
+
+# Metrics, plots, reporting
+matplotlib>=3.7.0
+pandas>=2.0.0
+seaborn>=0.12.0         # nicer confusion-matrix heatmaps
+
+# Optional but recommended for annotation / dataset tooling
+# labelImg>=1.8.6       # local YOLO bbox annotation GUI (pip install labelImg)

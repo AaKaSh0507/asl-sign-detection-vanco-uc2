@@ -1,0 +1,20 @@
+# Single source of truth for ASL classes used across the whole project.
+# The dataset workflow, training, evaluation, and the live demo all read this file
+# so that class names and indices stay consistent everywhere.
+#
+# Default: 10 static-pose ASL letters that are visually distinct enough to be
+# detected reliably from a single frame. (J and Z are intentionally excluded
+# because they involve motion and cannot be captured from a single still image.)
+#
+# To change the class set, edit ONLY this list and re-run prepare_dataset.py.
+names:
+  - A
+  - B
+  - C
+  - D
+  - E
+  - F
+  - G
+  - H
+  - I
+  - L
