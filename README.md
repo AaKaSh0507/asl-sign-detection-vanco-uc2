@@ -28,11 +28,39 @@ webcam demo** with stable, smoothed predictions.
 - **Stable live demo** — bounding box + class + confidence + live FPS/latency HUD,
   majority-vote smoothing, CPU/GPU auto-detect, adjustable confidence.
 
+## Architecture (at a glance)
+
+```mermaid
+flowchart LR
+    A[Webcam capture<br/>collect_images.py] --> B[Annotate hand bbox<br/>LabelImg / CVAT / Roboflow]
+    B --> C[Signer-aware split<br/>prepare_dataset.py]
+    C --> D[Train YOLOv8/YOLO11<br/>train.py + augmentations]
+    D --> E[Evaluate<br/>evaluate.py: mAP/P/R/FPS]
+    D --> F[Live webcam demo<br/>webcam_demo.py: bbox+class+conf+FPS]
+    F --> G[Majority-vote smoothing<br/>stable prediction]
+```
+
+Full pipeline + sequence diagrams and design-decision rationale are in
+[`docs/architecture.md`](docs/architecture.md).
+
+## Results
+
+Populated by `python evaluate.py` after you train on your collected data — **not
+fabricated**. See `runs/eval/eval/metrics.md` and `docs/report.md`.
+
+| Metric | Value |
+|---|---|
+| mAP@0.5 | _fill after training_ |
+| mAP@0.5:0.95 | _fill after training_ |
+| Precision / Recall | _fill after training_ |
+| FPS (demo device) | _fill after training_ |
+
 ## Repository layout
 
 ```
 asl-detection/
 ├── README.md                  ← you are here
+├── LICENSE                    ← MIT
 ├── requirements.txt / pyproject.toml
 ├── .gitignore                 ← ignores datasets, weights, caches
 ├── data.yaml                  ← YOLO dataset config (auto-generated)
